@@ -99,6 +99,11 @@ function App() {
     }
   }
 
+  function clearFilters() {
+    setQuery('');
+    setFilter('All');
+  }
+
   return <main>
     <header>
       <span className="eyebrow">CAREER WORKSPACE</span>
@@ -128,6 +133,7 @@ function App() {
             <div className="actions">
               <button className="primary" type="submit">{busy ? 'Working…' : editing ? 'Save changes' : 'Add application'}</button>
               {editing && <button type="button" onClick={resetForm}>Cancel edit</button>}
+              {query || filter !== 'All' && <button type="button" onClick={clearFilters}>Clear filters</button>}
             </div>
           </fieldset>
         </form>
